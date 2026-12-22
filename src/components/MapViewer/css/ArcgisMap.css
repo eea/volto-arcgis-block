@@ -2145,3 +2145,41 @@ div.map-container.popup-block {
   color: #a0b128 !important;
   outline: solid 2px #a0b128 !important;
 }
+
+.overview-container {
+  position: absolute;
+  display: none;
+  width: 250px;
+  height: 230px;
+  background-color: white;
+  /* padding: 1rem; */
+  box-shadow: 0px 0px 4px 0px #dadada;
+  top: 0px;
+  left: -320px;
+}
+
+.overview-title {
+  color: white;
+  background-color: #a0b128;
+  justify-content: space-between !important;
+  padding: 0.4rem !important;
+  display: flex;
+  font-size: 1rem;
+}
+.overview-map {
+  padding-top: 15rem;
+  margin-top: 15rem;
+  width: 250px;
+  height: 200px;
+}
+
+.closeOverview {
+  width: 1.6rem;
+  height: 1.6rem;
+  padding: 0.3rem;
+  margin-right: 0.2rem;
+}
+
+.closeOverview:hover {
+  background-color: #7c8921;
+}

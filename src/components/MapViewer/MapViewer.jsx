@@ -32,6 +32,7 @@ import BookmarkWidget from './BookmarkWidget';
 import LoadingSpinner from './LoadingSpinner';
 import UploadWidget from './UploadWidget';
 import ErrorReportWidget from './ErrorReportWidget';
+import OverviewWidget from './OverviewWidget';
 import { injectLazyLibs } from '@plone/volto/helpers/Loadable';
 import { getTaxonomy } from '@eeacms/volto-taxonomy/actions';
 import { fetchCatalogApiDates } from '../../actions';
@@ -648,6 +649,7 @@ class MapViewer extends React.Component {
       { selector: '.error-report-container', position: 'top-right' },
       { selector: '.analysis-container', position: 'top-right' },
       { selector: '.tools-container', position: 'top-right' },
+      { selector: '.overview-container', position: 'top-right' },
     ];
 
     uiContainerConfig.forEach(({ selector, position }) => {
@@ -1906,6 +1908,19 @@ class MapViewer extends React.Component {
       );
   }
 
+  renderOverview() {
+    if (this.view)
+      return (
+        <OverviewWidget
+          key={this.getWidgetRenderKey('overview')}
+          view={this.view}
+          mapViewer={this}
+          map={this.map}
+          urls={this.cfgUrls}
+        />
+      );
+  }
+
   renderAnalysis() {
     if (this.view)
       return (
@@ -2102,6 +2117,7 @@ class MapViewer extends React.Component {
               <CheckUserID reference={this} />
               {this.renderUploadService()}
               {this.renderErrorReport()}
+              {this.renderOverview()}
               {this.renderAnalysis()}
               {this.renderTools()}
             </>
